@@ -1,0 +1,70 @@
+/* ============================================================
+   THEME.CSS — single source of truth for design tokens.
+   Import this ONCE, globally (in main.jsx), before any
+   page-level CSS. Remove the duplicate :root blocks from
+   Home.css, SignIn.css, and SubmitClaim.css — they are
+   superseded by this file.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Surfaces */
+  --ink: #0B0F16;
+  --panel: #121926;
+  --panel-2: #182131;
+  --line: #28334A;
+  --line-soft: #1E2839;
+
+  /* Text */
+  --text: #E9EDF4;
+  --muted: #8D98AC;
+  --muted-2: #6B7690;
+
+  /* Brand accents */
+  --brass: #C9A24A;
+  --brass-dim: #8C7635;
+  --teal: #3FBFAC;
+  --teal-dim: #22443F;
+
+  /* Semantic risk scale — use these everywhere a status,
+     score, or badge needs a color. Never hardcode a status
+     hex value in a component again. */
+  --risk-low: #57B37B;
+  --risk-low-bg: rgba(87, 179, 123, 0.12);
+  --risk-med: #E0A339;
+  --risk-med-bg: rgba(224, 163, 57, 0.12);
+  --risk-high: #D9584A;
+  --risk-high-bg: rgba(217, 88, 74, 0.12);
+
+  /* Type */
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+
+  /* Layout */
+  --maxw: 1180px;
+  --radius: 2px;              /* flat, hairline system — used sitewide, not per-component */
+  --shadow-panel: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: light) {
+  /* Placeholder: this product is designed dark-first (investigation
+     console, not a marketing site) — intentionally not offering a
+     light theme yet rather than a half-supported one. */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+::selection { background: var(--brass); color: #181008; }
